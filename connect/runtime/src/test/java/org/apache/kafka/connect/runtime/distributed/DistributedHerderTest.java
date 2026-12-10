@@ -1550,8 +1550,9 @@ public class DistributedHerderTest {
         when(member.memberId()).thenReturn("member");
         when(member.currentProtocolVersion()).thenReturn(CONNECT_PROTOCOL_V0);
 
-        // join, no configs so no need to catch up on config topic
+        // join, no configs yet; both offsets are -1 so the herder reads the config topic to the end
         expectRebalance(-1, Collections.emptyList(), Collections.emptyList());
+        expectConfigRefreshAndSnapshot(ClusterConfigState.EMPTY);
         expectMemberPoll();
 
         herder.tick(); // join
@@ -1591,8 +1592,9 @@ public class DistributedHerderTest {
         when(member.memberId()).thenReturn("member");
         when(member.currentProtocolVersion()).thenReturn(protocolVersion);
 
-        // join, no configs so no need to catch up on config topic
+        // join, no configs yet; both offsets are -1 so the herder reads the config topic to the end
         expectRebalance(-1, Collections.emptyList(), Collections.emptyList());
+        expectConfigRefreshAndSnapshot(ClusterConfigState.EMPTY);
         expectMemberPoll();
 
         herder.tick(); // join
@@ -2044,14 +2046,32 @@ public class DistributedHerderTest {
     }
 
     @Test
+    public void testTaskNotStartedWhenConnectorConfigMissing() throws Exception {
+        when(member.memberId()).thenReturn("member");
+        when(member.currentProtocolVersion()).thenReturn(CONNECT_PROTOCOL_V0);
+
+        // Task is assigned before its connector config is visible in the config topic
+        expectRebalance(-1, Collections.emptyList(), singletonList(TASK0));
+        expectConfigRefreshAndSnapshot(ClusterConfigState.EMPTY);
+        expectMemberPoll();
+
+        herder.tick();
+
+        verify(configBackingStore).refresh(anyLong(), any(TimeUnit.class));
+        verify(worker, never()).startSourceTask(any(), any(), any(), any(), any(), any());
+        verify(worker, never()).startSinkTask(any(), any(), any(), any(), any(), any());
+    }
+
+    @Test
     public void testTaskConfigAdded() {
         // Task config always requires rebalance
         when(member.memberId()).thenReturn("member");
         when(member.currentProtocolVersion()).thenReturn(CONNECT_PROTOCOL_V0);
         when(herder.connectorType(anyMap())).thenReturn(ConnectorType.SOURCE);
 
-        // join
+        // join, no configs yet; both offsets are -1 so the herder reads the config topic to the end
         expectRebalance(-1, Collections.emptyList(), Collections.emptyList());
+        expectConfigRefreshAndSnapshot(ClusterConfigState.EMPTY);
         expectMemberPoll();
 
         herder.tick(); // join
