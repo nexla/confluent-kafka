@@ -11,17 +11,17 @@ debraj@Nexlas-MacBook-Pro confluent-kafka % ./gradlew publishToMavenLocal -Pskip
 
 The above command will put the below jars under local repository (`~/.m2/repository`)
 ```
-debraj@Nexlas-MacBook-Pro repository % cd ~/.m2/repository/org/apache/kafka/connect-runtime/7.9.5-hack-ccs
-debraj@Nexlas-MacBook-Pro 7.9.5-hack-ccs % ls
-connect-runtime-7.9.5-hack-ccs-javadoc.jar	connect-runtime-7.9.5-hack-ccs-test-sources.jar	connect-runtime-7.9.5-hack-ccs.jar		connect-runtime-7.9.5-hack-ccs.pom
-connect-runtime-7.9.5-hack-ccs-sources.jar	connect-runtime-7.9.5-hack-ccs-test.jar		connect-runtime-7.9.5-hack-ccs.module
+debraj@Nexlas-MacBook-Pro repository % cd ~/.m2/repository/org/apache/kafka/connect-runtime/7.9.5-hack-ccs-null-safe
+debraj@Nexlas-MacBook-Pro 7.9.5-hack-ccs-null-safe % ls
+connect-runtime-7.9.5-hack-ccs-null-safe-javadoc.jar	connect-runtime-7.9.5-hack-ccs-null-safe-test-sources.jar	connect-runtime-7.9.5-hack-ccs-null-safe.jar		connect-runtime-7.9.5-hack-ccs-null-safe.pom
+connect-runtime-7.9.5-hack-ccs-null-safe-sources.jar	connect-runtime-7.9.5-hack-ccs-null-safe-test.jar		connect-runtime-7.9.5-hack-ccs-null-safe.module
 ```
 
 #### Raising PRs for tracking
 Just for easier visibility of the changes, follow the below steps and raise a draft PR
 
 #### Pushing kafka client artifact to AWS Code Artifactory
-Publish `connect-runtime-7.9.5-hack-ccs.jar` and `connect-runtime-7.9.5-hack-ccs.pom` to artifactory using the steps outlined [here](https://nexla1.atlassian.net/browse/NEX-18101).
+Publish `connect-runtime-7.9.5-hack-ccs-null-safe.jar` and `connect-runtime-7.9.5-hack-ccs-null-safe.pom` to artifactory using the steps outlined [here](https://nexla1.atlassian.net/browse/NEX-18101).
 
 ### Building Confluent Kafka ###
 
